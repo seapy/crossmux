@@ -42,6 +42,13 @@ static_assert(!shouldSkipLargeOnlyImage(512, 512, 400, 300), "Large figures must
 // on resource-constrained devices (~380KB heap). TOC anchors bypass this cap.
 constexpr size_t MAX_ANCHORS_PER_CHAPTER = 1024;
 
+// Hard cap on the number of anchor IDs recorded per chapter. Legitimate navigation
+// anchors (TOC entries, footnotes, cross-references) rarely exceed a few hundred per
+// chapter. A runaway count usually means a converter injected machine-generated IDs on
+// every text fragment (e.g. Kobo KePub spans). The cap prevents unbounded heap growth
+// on resource-constrained devices (~380KB heap). TOC anchors bypass this cap.
+constexpr size_t MAX_ANCHORS_PER_CHAPTER = 1024;
+
 constexpr const char* HEADER_TAGS[] = {"h1", "h2", "h3", "h4", "h5", "h6"};
 constexpr const char* BLOCK_TAGS[] = {"p", "li", "div", "br", "blockquote"};
 constexpr const char* BOLD_TAGS[] = {"b", "strong"};
@@ -69,6 +76,7 @@ const char* getAttribute(const XML_Char** atts, const char* attrName) {
   return nullptr;
 }
 
+<<<<<<< HEAD
 constexpr char asciiLower(const char c) { return (c >= 'A' && c <= 'Z') ? static_cast<char>(c + ('a' - 'A')) : c; }
 
 constexpr bool containsAsciiCaseInsensitive(const char* text, const char* needle) {
@@ -114,6 +122,8 @@ bool isSemanticSeparatorImage(const std::string& src, const std::string& alt, co
          hasSeparatorHint(getAttribute(atts, "id")) || hasSeparatorHint(getAttribute(atts, "epub:type"));
 }
 
+=======
+>>>>>>> upstream/master
 // Returns true if the HTML element is a purely inline, non-navigable wrapper.
 // IDs on these elements are never meaningful navigation targets in epub content.
 // Reading-system converters (Kobo KePub, Calibre, etc.) frequently inject thousands
@@ -265,12 +275,16 @@ void ChapterHtmlSlimParser::startNewTextBlock(const BlockStyle& blockStyle) {
       // open. Merge those into the new style so the first child in a container inherits
       // the container's vertical spacing.
       const auto style = currentTextBlock->getBlockStyle();
+<<<<<<< HEAD
       auto combined = style.getCombinedBlockStyle(blockStyle, BlockStyle::CombineAxis::Vertical);
       if (writingMode == 1) {
         combined.isVerticalRtl = true;
       }
       currentTextBlock->setBlockStyle(combined);
       verticalBlockStartSpacingApplied = false;
+=======
+      currentTextBlock->setBlockStyle(style.getCombinedBlockStyle(blockStyle, BlockStyle::CombineAxis::Vertical));
+>>>>>>> upstream/master
 
       flushPendingAnchor();
       return;

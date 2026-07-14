@@ -155,9 +155,12 @@ inline std::vector<SettingInfo> getSettingsList(const SdCardFontRegistry* regist
             StrId::STR_ORIENTATION, &CrossPointSettings::orientation,
             {StrId::STR_PORTRAIT, StrId::STR_LANDSCAPE_CW, StrId::STR_ORIENTATION_INVERTED, StrId::STR_LANDSCAPE_CCW},
             "orientation", StrId::STR_CAT_READER),
+<<<<<<< HEAD
         SettingInfo::Enum(StrId::STR_WRITING_MODE, &CrossPointSettings::writingMode,
                           {StrId::STR_WRITING_HORIZONTAL, StrId::STR_WRITING_VERTICAL_RL}, "writingMode",
                           StrId::STR_CAT_READER),
+=======
+>>>>>>> upstream/master
         SettingInfo::Toggle(StrId::STR_EXTRA_SPACING, &CrossPointSettings::extraParagraphSpacing,
                             "extraParagraphSpacing", StrId::STR_CAT_READER),
         SettingInfo::Toggle(StrId::STR_TEXT_AA, &CrossPointSettings::textAntiAliasing, "textAntiAliasing",
@@ -262,6 +265,7 @@ inline std::vector<SettingInfo> getSettingsList(const SdCardFontRegistry* regist
         SettingInfo::Enum(StrId::STR_XTC_STATUS_BAR, &CrossPointSettings::xtcStatusBarMode,
                           {StrId::STR_HIDE, StrId::STR_BOTTOM, StrId::STR_TOP}, "xtcStatusBarMode",
                           StrId::STR_CUSTOMISE_STATUS_BAR),
+<<<<<<< HEAD
         SettingInfo::Enum(StrId::STR_CLOCK, &CrossPointSettings::statusBarClock,
                           {StrId::STR_HIDE, StrId::STR_DIR_LEFT, StrId::STR_DIR_RIGHT}, "statusBarClock",
                           StrId::STR_CUSTOMISE_STATUS_BAR),
@@ -269,6 +273,13 @@ inline std::vector<SettingInfo> getSettingsList(const SdCardFontRegistry* regist
         // (Settings > System > Date & Time). Keep these in getSettingsList for
         // JSON/web persistence, but category STR_DATE_AND_TIME so they do not
         // appear as duplicate rows on the System tab.
+=======
+        // Clock entries (web settings only; device UI uses ClockOffsetActivity for the offset).
+        // Range 0..104 = quarter-hour steps from UTC-12:00 to UTC+14:00, biased by 48.
+        SettingInfo::Enum(StrId::STR_CLOCK, &CrossPointSettings::statusBarClock,
+                          {StrId::STR_HIDE, StrId::STR_DIR_LEFT, StrId::STR_DIR_RIGHT}, "statusBarClock",
+                          StrId::STR_CUSTOMISE_STATUS_BAR),
+>>>>>>> upstream/master
         SettingInfo::Value(StrId::STR_CLOCK_UTC_OFFSET, &CrossPointSettings::clockUtcOffsetQ, {0, 104, 1},
                            "clockUtcOffsetQ", StrId::STR_DATE_AND_TIME),
         SettingInfo::Enum(StrId::STR_CLOCK_FORMAT, &CrossPointSettings::clockFormat,

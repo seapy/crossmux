@@ -66,6 +66,7 @@ class ParsedText {
   bool isEmpty() const { return words.empty(); }
   void layoutAndExtractLines(const GfxRenderer& renderer, int fontId, uint16_t viewportWidth,
                              const std::function<void(std::shared_ptr<TextBlock>)>& processLine,
+<<<<<<< HEAD
                              bool includeLastLine = true, uint16_t viewportHeight = 0);
 
  private:
@@ -77,4 +78,7 @@ class ParsedText {
                              const std::function<void(std::shared_ptr<TextBlock>)>& processLine);
   std::vector<size_t> computeVerticalColumnBreaks(const GfxRenderer& renderer, int fontId, int columnHeight,
                                                   const std::vector<uint16_t>& wordWidths);
+=======
+                             bool includeLastLine = true);
+>>>>>>> upstream/master
 };

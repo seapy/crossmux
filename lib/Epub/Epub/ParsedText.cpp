@@ -26,6 +26,7 @@ constexpr size_t RTL_PARAGRAPH_PROBE_WORDS = 3;
 // before giving up. 64 is a hedge for pathological cases like long numeric tokens.
 constexpr int RTL_PER_WORD_PROBE_DEPTH = 64;
 constexpr size_t MIN_JUSTIFY_GAPS = 1;
+<<<<<<< HEAD
 constexpr int VERTICAL_SIDEWAYS_EDGE_GAP = 2;
 
 // Vertical-rl: upright CJK/Hangul cells; short ASCII runs use 縦中横; longer
@@ -268,6 +269,8 @@ void remapVerticalPunctuationInPlace(std::string& word, VerticalPunctRemapState&
   }
   word.swap(out);
 }
+=======
+>>>>>>> upstream/master
 
 // Byte-level pre-check: Hebrew UTF-8 lead bytes 0xD6-0xD7, Arabic/Syriac 0xD8-0xDB.
 bool mayContainRtlBytes(const char* str) {
@@ -358,6 +361,7 @@ bool isNoBreakBeforeCjkPunctuation(const uint32_t cp) {
     case 0xFF1F:  // ？
     case 0xFF3D:  // ］
     case 0xFF5D:  // ｝
+<<<<<<< HEAD
     case 0xFE10:  // ︐
     case 0xFE11:  // ︑
     case 0xFE12:  // ︒
@@ -375,6 +379,8 @@ bool isNoBreakBeforeCjkPunctuation(const uint32_t cp) {
     case 0xFE42:  // ﹂
     case 0xFE44:  // ﹄
     case 0xFE48:  // ﹈
+=======
+>>>>>>> upstream/master
       return true;
     default:
       return false;
@@ -401,6 +407,7 @@ bool isNoBreakAfterCjkPunctuation(const uint32_t cp) {
     case 0xFF08:  // （
     case 0xFF3B:  // ［
     case 0xFF5B:  // ｛
+<<<<<<< HEAD
     case 0xFE35:  // ︵
     case 0xFE37:  // ︷
     case 0xFE39:  // ︹
@@ -410,6 +417,8 @@ bool isNoBreakAfterCjkPunctuation(const uint32_t cp) {
     case 0xFE41:  // ﹁
     case 0xFE43:  // ﹃
     case 0xFE47:  // ﹇
+=======
+>>>>>>> upstream/master
       return true;
     default:
       return false;
@@ -762,11 +771,14 @@ void ParsedText::layoutAndExtractLines(const GfxRenderer& renderer, const int fo
     return;
   }
 
+<<<<<<< HEAD
   if (blockStyle.isVerticalRtl && viewportHeight > 0) {
     layoutAndExtractVerticalColumns(renderer, fontId, viewportHeight, processLine, includeLastLine);
     return;
   }
 
+=======
+>>>>>>> upstream/master
   // Per-paragraph RTL auto-detection: only when CSS/HTML didn't explicitly set direction.
   // Explicit dir="ltr" must be respected and not overridden by content heuristic.
   if (!blockStyle.directionDefined && hasRtlWord) {
